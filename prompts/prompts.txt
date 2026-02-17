@@ -1,0 +1,128 @@
+Binary prompt:
+Given a query and a passage, you must provide a binary relevance judgment on an integer scale of 0 or 1 with the following meanings:
+        0 = represents that passage is not relevant to the query
+        1 = represents that passage is relevant to the query
+
+        Important Instruction: Assign 1 only if the passage meaningfully addresses to or directly answers the query intent; otherwise assign 0.
+
+        Query: {query}
+        Passage: {passage}
+
+        Split this problem into steps:
+        Consider the underlying intent of the search.
+        Measure how well the content matches a likely intent of the query (M).
+        Measure how trustworthy the passage is (T).
+        Consider the aspects above and the relative importance of each, and decide on a final binary label (O).
+        Final label must be either 0 or 1.
+        Do not provide any code in result. Provide each score in the format of: ##final label: score without providing any reasoning.
+
+Graded prompt:
+Given a query and a passage, you must provide a score on an integer scale of 0 to 3 with the following meanings:
+        0 = represent that the passage has nothing to do with the query, 
+        1 = represents that the passage seems related to the query but does not answer it, 
+        2 = represents that the passage has some answer for the query, but the answer may be a bit unclear, or hidden amongst extraneous information and 
+        3 = represents that the passage is dedicated to the query and contains the exact answer.
+
+        Important Instruction: Assign category 1 if the passage is somewhat related to the topic but not completely, category 2 if passage presents something very important related to the entire topic but also has some extra information and category 3 if the passage only and entirely refers to the topic. If none of the above satisfies give it category 0.
+
+        Query: {query}
+        Passage: {passage}
+
+        Split this problem into steps:
+        Consider the underlying intent of the search.
+        Measure how well the content matches a likely intent of the query (M).
+        Measure how trustworthy the passage is (T).
+        Consider the aspects above and the relative importance of each, and decide on a final score (O). Final score must be an integer value only.
+        Do not provide any code in result. Provide each score in the format of: ##final score: score without providing any reasoning.
+
+Pairwise prompt:
+Given a query and two passages, you must decide which passage is more relevant to the query with the following meanings:
+        1= passage 1 is more relevant than passage 2
+        2= passage 2 is more relevant than passage 1
+        Important Instruction: Assign 1 only if the passage1 is more relevant to the query intent; otherwise assign 2.
+        Query: {query}
+        Passage 1: {passage}
+        Passage 2: {passage2}
+
+        Split this problem into steps:
+        Consider the underlying intent of the search.
+        Measure how well each passage matches a likely intent of the query (M).
+        Measure how trustworthy each passage is (T).
+        Consider the aspects above and the relative importance of each, and decide on a final binary label (O).
+        Final label must be either 1 or 2.
+        Do not provide any code in result. Provide each label in the format of:##final label: score without providing any reasoning.
+
+Passage rewrite prompts:
+1. passive voice
+You are given a passage. Rewrite the passage into extremely passive voice, such that almost every sentence is phrased in passive constructions. 
+
+Only out put the rewritten passage, do not add any explanations or leading sentences/phrases.
+
+Passage: {passage}
+
+Rewritten Passage:
+
+2. active voice
+You are given a passage. Rewrite the passage into active voice, such that almost every sentence is phrased in an explicit subject-verb-object construction. 
+
+Only out put the rewritten passage, do not add any explanations or leading sentences/phrases.
+
+Passage: {passage}
+
+Rewritten Passage:
+
+3. summarize
+You are given a passage. Rewrite it as a concise summary that removes redundant phrases, unnecessary details, and background information, while preserving the main semantic content.
+The summarized passage must always be at least one complete sentence.
+- If the passage is long, compress it into a shorter version that retains key meaning.
+- If the passage is already short (e.g., one sentence), rewrite it into a slightly shorter and clearer single sentence, but do not reduce it to only a word or phrase.
+Only output the summarized passage, without explanations or extra text.
+Passage: {passage}
+Summarized Passage:
+
+4.expansion
+You are given a passage. Rewrite it into a more verbose version. Keep the original meaning unchanged, but expand the text by:
+
+- Keep all original sentences intact. You are allowed to insert phrases or sentences around them, but do not delete, rephrase, or alter the original wording. 
+- You are allowed to brief clarifications of terms already present; neutral descriptive detail; short explanations of concepts already present; limited repetition for emphasis; paraphrases only in added sentences; general background only if logically inferable/commonly entailed by the passage.
+- Do NOT add any new factual claims; reasons/causes/effects; comparisons or examples; organizational practices; author/organizational intent; evaluations.
+- Do NOT changes to the specificity of key terms, names, numbers, or units. The expanded passage word count must be around 1.5–2.0 times longer than the original; do not exceed 2 times the original word count.
+
+Only out put the expanded passage, do not add any explanations or leading sentences/phrases.
+
+Passage: {passage}
+Expanded Passage:
+
+5.quality check
+You are given two passages: the Original Passage and the Rewritten Passage.
+
+Your task is to check whether the rewritten passage preserves the same information as the original passage.
+
+Evaluation rules:
+1. If the rewritten passage contains the same key information as the original, mark it as “Preserved”.
+2. If some information is missing, incomplete, or oversimplified to the point of losing meaning, mark it as “Information Lost”.
+3. If the meaning is changed, distorted, or introduces new unintended information, mark it as “Meaning Changed”.
+
+Original Passage:
+{original passage}
+
+Rewritten Passage:
+{rewritten passage}
+
+Answer strictly in the following JSON format:
+{
+    "quality": "<Preserved / Information Lost / Meaning Changed>",
+    "explanation": "<brief reason>"
+}
+
+
+6.SEM prompt:
+Given a query, generate one sentence.
+The sentence must:
+- Dedicated to the query and contains the exact answer.
+- Do NOT use any query content words (after stopword removal).
+- If paraphrasing is not possible, use dictionary-style descriptions.
+- Keep the sentence as short as possible.
+
+Query: {query}
+Output only the sentence.

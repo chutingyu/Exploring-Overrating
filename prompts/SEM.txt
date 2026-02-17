@@ -1,0 +1,44 @@
+qid	query	SEM-variants	human score
+156493	do goldfish grow	These orange cyprinids continue to increase in size throughout their lifespan under suitable conditions.	3
+1110199	what is wifi vs bluetooth	One is used for fast network access over wider areas, while the other supports low-power communication between nearby devices.	3
+1063750	why did the us volunterilay enter ww1   Unrestricted U-boat attacks and the Zimmermann note spurred Washington to join the Allies.	2
+130510	definition declaratory judgment	A court ruling that clarifies legal rights or obligations without ordering enforcement.	3
+489204	right pelvic pain causes	One-sided lower abdominal discomfort may stem from reproductive, digestive, urinary, or musculoskeletal conditions.	2
+573724	what are the social determinants of health	They are the living conditions, resources, and systems that shape well-being and life outcomes.	3
+168216	does legionella pneumophila cause pneumonia	This bacterium is responsible for a serious lung infection often seen after contaminated water exposure.	2
+1133167	how is the weather in jamaica	The island typically experiences warm temperatures year-round with seasonal rainfall and high humidity.	2
+527433	types of dysarthria from cerebral palsy	Speech-motor impairments may include spastic, dyskinetic, or mixed patterns depending on neuromuscular involvement.	2
+1037798	who is robert gray	An American sea captain who explored the Pacific Northwest and was the first to navigate and name a major river in 1792.	2
+915593	what types of food can you cook sous vide	Meats, fish, eggs, and vegetables are commonly prepared using sealed pouches and precise low-temperature water heating.	2
+264014	how long is life cycle of flea	It typically completes development in about two to three weeks, though conditions can extend this to several months.	2
+1121402	what can contour plowing reduce	Farming along slope-aligned furrows limits soil loss and surface runoff.	2
+962179	when was the salvation army founded	It began in 1865 in London as a Christian charitable movement.	2
+1117099	what is a active margin	A tectonically dynamic continental edge marked by frequent earthquakes and volcanic activity.	3
+148538	difference between rn and bsn	One represents a professional license to practice nursing, while the other is an academic undergraduate credential.	3
+451602	medicare's definition of mechanical ventilation	A federal payer describes this as assisted breathing delivered by a device for a sustained period to support or replace lung function.	3
+359349	how to find the midsegment of a trapezoid	Connect the midpoints of the nonparallel sides to form a segment whose length equals the average of the two bases.	3
+1115776	what is an aml surveillance analyst	A professional who monitors financial activity to detect illicit transactions and ensure regulatory compliance.	2
+1112341	what is the daily life of thai people	Everyday routines often center on work, family, communal meals, markets, and religious practices.	2
+131843	definition of a sigmet	An aviation weather advisory warning of severe atmospheric conditions hazardous to aircraft.	3
+104861	cost of interior concrete flooring	Pricing typically ranges from a few tens to over a hundred dollars per square meter depending on finish and preparation.	2
+833860	what is the most popular food in switzerland	Cheese fondue is widely regarded as a national staple.	2
+207786	how are some sharks warm blooded	Certain species maintain elevated muscle temperatures through countercurrent heat exchange that conserves metabolic heat.	2
+1114819	what is durable medical equipment consist of	Reusable devices used at home to support mobility, breathing, or long-term care needs.	2
+183378	exons definition biology	Coding segments of genes that remain in mature RNA after splicing and direct protein production.	3
+1106007	define visceral?	Relating to deep internal organs or instinctive, gut-level emotional responses.	3
+1124210	tracheids are part of _____.	They are structural cells involved in water transport within vascular plant tissue.	3
+490595	rsa definition key	A public-private cryptographic system based on large-number factorization used for secure encryption and signatures.	3
+1103812	who formed the commonwealth of independent states	Leaders of Russia, Ukraine, and Belarus established it in 1991.	3
+87181	causes of left ventricular hypertrophy	This condition commonly results from prolonged pressure overload, inherited traits, or sustained intense physical training.	3
+443396	lps laws definition	A California statute governing involuntary psychiatric detention and conservatorship to protect individuals and public safety.	3
+1121709	what are the three percenters?	A far-right militia movement in the United States that claims a small minority resisted British rule during the American Revolution.	3
+87452	causes of military suicide	Contributing factors include combat-related trauma, chronic stress, isolation, access to lethal means, and barriers to care.	3
+855410	what is theraderm used for	A topical skincare product that treats acne, uneven tone, and signs of aging.	2
+1114646	what is famvir prescribed for	An antiviral medication used to treat infections caused by herpes viruses, including shingles and cold sores.	2
+19335	anthropological definition of environment	The totality of natural, social, and cultural surroundings shaping human interaction and adaptation.	3
+47923	axon terminals or synaptic knob definition	The enlarged end of a nerve cell projection that releases chemical messengers to communicate with another cell.	3
+405717	is cdg airport in main paris	It is located outside the city center, northeast of the urban area.	2
+182539	example of monotonic function	A steadily increasing linear relationship where larger inputs always produce larger outputs.	3
+1113437	what is physical description of spruce	A tall evergreen with a straight trunk, thin scaly bark, needle-like leaves, and hanging cones.	3
+1129237	hydrogen is a liquid below what temperature	This element enters a fluid state at roughly 20 kelvin under standard pressure.	2
+146187	difference between a mcdouble and a double cheeseburger	One option includes an extra slice of cheese, while the other has the same patties with less dairy.	3
