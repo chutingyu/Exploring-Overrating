@@ -3,7 +3,7 @@
 Code and prompts for the paper "When LLM Judges Inflate Scores: Exploring Overrating in Relevance Assessment".
 
 ### Structure
-- `Explore_Overrating/code/overrating-behavior/`: pointwise and pairwise judging runners plus model wrappers.
+- `Explore_Overrating/code/overrating-behavior/`: pointwise and pairwise judging runners.
 - `Explore_Overrating/code/evaluation/`: evaluation and analysis scripts.
 - `Explore_Overrating/prompts/`: prompt variants used in experiments.
 Prompts in this folder are the exact text variants used for the runs reported in the paper.
