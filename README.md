@@ -14,7 +14,7 @@ Run graded or binary judging on (qid, pid) pairs.
 ```bash
 python pointwise_main.py \
   --pred graded \
-  --model Qwen/Qwen3-4B \
+  --model model-name \
   --output outputs/graded.jsonl \
   --query_path data/queries.tsv \
   --passage_path data/collection.tsv \
@@ -26,7 +26,7 @@ Run pairwise judging on (qid, pid1, pid2) pairs. Outputs two files: `_a.jsonl` a
 
 ```bash
 python pairwise_main.py \
-  --model Qwen/Qwen3-4B \
+  --model model-name \
   --output outputs/pairwise.jsonl \
   --query_path data/queries.tsv \
   --passage_path data/collection.tsv \
@@ -51,4 +51,3 @@ python pair_combine.py \
 python pair_evaluation.py \
   --path outputs/pairwise.jsonl
 ```
-
