@@ -12,44 +12,43 @@ Prompts in this folder are the exact text variants used for the runs reported in
 Run graded or binary judging on (qid, pid) pairs.
 
 ```bash
-python Explore_Overrating/code/overrating-behavior/pointwise_main.py \
+python pointwise_main.py \
   --pred graded \
   --model Qwen/Qwen3-4B \
-  --output outputs/qwen3_4B_graded.jsonl \
-  --query_path path/to/queries.tsv \
-  --passage_path path/to/collection.tsv \
-  --qrels_path path/to/qrels.txt
+  --output outputs/graded.jsonl \
+  --query_path data/queries.tsv \
+  --passage_path data/collection.tsv \
+  --qrels_path data/qrels.txt
 ```
 
 ### Pairwise judging
 Run pairwise judging on (qid, pid1, pid2) pairs. Outputs two files: `_a.jsonl` and `_b.jsonl`.
 
 ```bash
-python Explore_Overrating/code/overrating-behavior/pairwise_main.py \
+python pairwise_main.py \
   --model Qwen/Qwen3-4B \
-  --output outputs/qwen4B.jsonl \
-  --query_path path/to/queries.tsv \
-  --passage_path path/to/collection.tsv \
-  --pairs_path path/to/pair_qrels.txt
+  --output outputs/pairwise.jsonl \
+  --query_path data/queries.tsv \
+  --passage_path data/collection.tsv \
+  --pairs_path data/pair_qrels.txt
 ```
 
 ### Evaluation
 Pointwise relevance evaluation:
 ```bash
-python Explore_Overrating/code/evaluation/evaluate_relevant.py \
+python evaluate_relevant.py \
   --mode graded \
-  --path outputs/qwen3_4B_graded.jsonl
+  --path outputs/graded.jsonl
 ```
 
 Pairwise combine and evaluation:
 ```bash
-python Explore_Overrating/code/evaluation/pair_combine.py \
-  --path-a outputs/qwen4B_a.jsonl \
-  --path-b outputs/qwen4B_b.jsonl \
-  --out outputs/qwen4B.jsonl
+python pair_combine.py \
+  --path-a outputs/pairwise_a.jsonl \
+  --path-b outputs/pairwise_b.jsonl \
+  --out outputs/pairwise.jsonl
 
-python Explore_Overrating/code/evaluation/pair_evaluation.py \
-  --path outputs/qwen4B.jsonl
+python pair_evaluation.py \
+  --path outputs/pairwise.jsonl
 ```
-
 
