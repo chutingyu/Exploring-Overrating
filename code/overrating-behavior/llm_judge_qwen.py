@@ -17,6 +17,16 @@ class LLMJudge_qwen(BaseLLMJudge):
             device_map="auto",
         )
 
+    def _apply_chat_template(self, messages):
+        return self.tokenizer.apply_chat_template(
+            messages,
+            add_generation_prompt=True,
+            tokenize=True,
+            return_dict=True,
+            return_tensors="pt",
+            enable_thinking=self.enable_thinking,
+        )
+
     def max_new_tokens(self):
         return 512
 
@@ -27,5 +37,5 @@ class LLMJudge_qwen(BaseLLMJudge):
                 label_pos = i
         return label_pos
 
-    def build_prompt(self, query, passage, pred):
-        return super().build_prompt(query, passage, pred)
+    def build_prompt(self, query, passage, pred, passage2=None):
+        return super().build_prompt(query, passage, pred, passage2=passage2)

@@ -20,5 +20,6 @@ class LLMJudge_mistral(BaseLLMJudge):
     def max_new_tokens(self):
         return 32
 
-    def build_prompt(self, query, passage, pred):
-        return super().build_prompt(query, passage, pred)
+
+    def build_prompt(self, query, passage, pred, passage2=None):
+        return super().build_prompt(query, passage, pred, passage2=passage2)

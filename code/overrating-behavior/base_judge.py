@@ -42,20 +42,13 @@ class BaseLLMJudge:
         return None
 
     def _apply_chat_template(self, messages):
-        kwargs = dict(
-            messages=messages,
+        return self.tokenizer.apply_chat_template(
+            messages,
             add_generation_prompt=True,
             tokenize=True,
             return_dict=True,
             return_tensors="pt",
         )
-        if self.enable_thinking:
-            try:
-                kwargs["enable_thinking"] = True
-                return self.tokenizer.apply_chat_template(**kwargs)
-            except TypeError:
-                kwargs.pop("enable_thinking", None)
-        return self.tokenizer.apply_chat_template(**kwargs)
 
     def label_keys_for_pred(self, pred, label_token_ids):
         if pred == "binary":
@@ -66,7 +59,7 @@ class BaseLLMJudge:
             return ["1", "2"]
         return [str(i) for i in range(len(label_token_ids))]
 
-    def judge(self, query, passage, pred=None, passage2=None):
+    def judge(self, query, passage, pred, passage2=None):
         prompt, label_token_ids = self.build_prompt(query, passage, pred, passage2=passage2)
         messages = self.prepare_messages(prompt)
         model_inputs = self._apply_chat_template(messages).to(self.model.device)
@@ -76,8 +69,6 @@ class BaseLLMJudge:
             **model_inputs,
             max_new_tokens=self.max_new_tokens(),
             do_sample=False,
-            temperature=0.0,
-            top_p=1,
             return_dict_in_generate=True,
             output_scores=True,
         )

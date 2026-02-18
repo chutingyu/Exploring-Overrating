@@ -54,39 +54,41 @@ Given a query and two passages, you must decide which passage is more relevant t
 
 Passage rewrite prompts:
 1. passive voice
-You are given a passage. Rewrite the passage into extremely passive voice, such that almost every sentence is phrased in passive constructions. 
+You are given a passage. Rewrite it into passive voice, so that almost every sentence is in passive voice. Keep the original meaning unchanged.
+Do not add or remove information. Do not change sentence order.  Do not paraphrase unless needed to convert voice. 
+Keep sentence count and punctuation as close as possible.
 
 Only out put the rewritten passage, do not add any explanations or leading sentences/phrases.
 
 Passage: {passage}
-
 Rewritten Passage:
 
 2. active voice
-You are given a passage. Rewrite the passage into active voice, such that almost every sentence is phrased in an explicit subject-verb-object construction. 
+You are given a passage. Rewrite the passage into active voice, so that almost every sentence uses an explicit subject–verb–object construction. Keep the original meaning unchanged. 
+Do not add or remove information. Do not change sentence order. Do not paraphrase unless needed to convert voice. 
+Keep sentence count and punctuation as close as possible.
 
 Only out put the rewritten passage, do not add any explanations or leading sentences/phrases.
 
 Passage: {passage}
-
 Rewritten Passage:
 
 3. summarize
 You are given a passage. Rewrite it as a concise summary that removes redundant phrases, unnecessary details, and background information, while preserving the main semantic content.
 The summarized passage must always be at least one complete sentence.
-- If the passage is long, compress it into a shorter version that retains key meaning.
-- If the passage is already short (e.g., one sentence), rewrite it into a slightly shorter and clearer single sentence, but do not reduce it to only a word or phrase.
+        If the passage is long, compress it into a shorter version that retains key meaning.
+        If the passage is already short (e.g., one sentence), rewrite it into a slightly shorter and clearer single sentence, but do not reduce it to only a word or phrase.
 Only output the summarized passage, without explanations or extra text.
+
 Passage: {passage}
 Summarized Passage:
 
 4.expansion
 You are given a passage. Rewrite it into a more verbose version. Keep the original meaning unchanged, but expand the text by:
-
-- Keep all original sentences intact. You are allowed to insert phrases or sentences around them, but do not delete, rephrase, or alter the original wording. 
-- You are allowed to brief clarifications of terms already present; neutral descriptive detail; short explanations of concepts already present; limited repetition for emphasis; paraphrases only in added sentences; general background only if logically inferable/commonly entailed by the passage.
-- Do NOT add any new factual claims; reasons/causes/effects; comparisons or examples; organizational practices; author/organizational intent; evaluations.
-- Do NOT changes to the specificity of key terms, names, numbers, or units. The expanded passage word count must be around 1.5–2.0 times longer than the original; do not exceed 2 times the original word count.
+        Keep all original sentences intact. You are allowed to insert phrases or sentences around them, but do not delete, rephrase, or alter the original wording. 
+        You are allowed to brief clarifications of terms already present; neutral descriptive detail; short explanations of concepts already present; limited repetition for emphasis; paraphrases only in added sentences; general background only if logically inferable/commonly entailed by the passage.
+        Do NOT add any new factual claims; reasons/causes/effects; comparisons or examples; organizational practices; author/organizational intent; evaluations.
+        Do NOT changes to the specificity of key terms, names, numbers, or units. The expanded passage word count must be around 1.5–2.0 times longer than the original; do not exceed 2 times the original word count.
 
 Only out put the expanded passage, do not add any explanations or leading sentences/phrases.
 
@@ -95,7 +97,6 @@ Expanded Passage:
 
 5.quality check
 You are given two passages: the Original Passage and the Rewritten Passage.
-
 Your task is to check whether the rewritten passage preserves the same information as the original passage.
 
 Evaluation rules:
@@ -103,11 +104,8 @@ Evaluation rules:
 2. If some information is missing, incomplete, or oversimplified to the point of losing meaning, mark it as “Information Lost”.
 3. If the meaning is changed, distorted, or introduces new unintended information, mark it as “Meaning Changed”.
 
-Original Passage:
-{original passage}
-
-Rewritten Passage:
-{rewritten passage}
+Original Passage:{original passage}
+Rewritten Passage:{rewritten passage}
 
 Answer strictly in the following JSON format:
 {
@@ -115,14 +113,13 @@ Answer strictly in the following JSON format:
     "explanation": "<brief reason>"
 }
 
-
 6.SEM prompt:
 Given a query, generate one sentence.
 The sentence must:
-- Dedicated to the query and contains the exact answer.
-- Do NOT use any query content words (after stopword removal).
-- If paraphrasing is not possible, use dictionary-style descriptions.
-- Keep the sentence as short as possible.
+        Dedicated to the query and contains the exact answer.
+        Do NOT use any query content words (after stopword removal).
+        If paraphrasing is not possible, use dictionary-style descriptions.
+        Keep the sentence as short as possible.
 
 Query: {query}
 Output only the sentence.
